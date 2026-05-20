@@ -3,6 +3,7 @@ export interface CartDrawerItem {
   readonly productName: string;
   readonly productPriceArs: number;
   readonly quantity: number;
+  readonly productImageUrl?: string;
 }
 
 export interface CartDrawerProps {

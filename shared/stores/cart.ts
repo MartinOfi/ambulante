@@ -8,6 +8,7 @@ const CART_STORE_STORAGE_KEY = "ambulante-cart" as const;
 
 export interface CartItem extends OrderItem {
   readonly storeId: string;
+  readonly productImageUrl?: string;
 }
 
 interface CartState {
@@ -49,6 +50,7 @@ export const useCartStore = create<CartStore>()(
                   productId: product.id,
                   productName: product.name,
                   productPriceArs: product.priceArs,
+                  productImageUrl: product.photoUrl,
                   quantity: 1,
                   storeId,
                 },
@@ -77,6 +79,7 @@ export const useCartStore = create<CartStore>()(
                 productId: product.id,
                 productName: product.name,
                 productPriceArs: product.priceArs,
+                productImageUrl: product.photoUrl,
                 quantity: 1,
                 storeId,
               },
