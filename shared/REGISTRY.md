@@ -89,6 +89,7 @@
 | logger | util | `shared/utils/logger.ts` | infra.md §5 |
 | NavigationMenu | ui-component | `shared/components/ui/navigation-menu.tsx` | ui.md §1 |
 | NuqsProvider | provider | `shared/providers/NuqsProvider.tsx` | ui.md §2c |
+| OrderStatusTimeline / TimelineStep | ui-component | `shared/components/OrderStatusTimeline/` | ui.md §2 |
 | OrderTracking / OrderTrackingContainer | feature-component | `features/orders/components/OrderTracking/` | features.md §13 |
 | offlineQueueItemSchema / sendOrderPayloadSchema | schema | `shared/query/offline-queue.ts` | data.md §2b |
 | ORDER_DOMAIN_EVENT / serializeEvent | domain | `shared/domain/events.ts` | domain.md §12 |
@@ -103,6 +104,7 @@
 | Popover | ui-component | `shared/components/ui/popover.tsx` | ui.md §1 |
 | productRepository | repository | `shared/repositories/product.ts` | data.md §11 |
 | Product | type | `shared/types/product.ts` | domain.md §7 |
+| ProductImage / PRODUCT_IMAGE_ASPECT / PRODUCT_IMAGE_RADIUS | ui-component | `shared/components/ProductImage/` | ui.md §2 |
 | productSchema | schema | `shared/schemas/product.ts` | domain.md §7b |
 | ProductSnapshot / snapshot | domain | `shared/domain/product-snapshot.ts` | domain.md §7c |
 | ProductImageUpload / ProductImageUploadContainer | feature-component | `features/catalog/components/ProductImageUpload/` | features.md §13 |

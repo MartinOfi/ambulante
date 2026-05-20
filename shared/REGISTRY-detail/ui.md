@@ -126,6 +126,31 @@ Todas viven en `shared/components/ui/`. Se añaden con `pnpm dlx shadcn@latest a
 - **Tipos exportados:** `InstallPlatform`, `InstallPromptProps`, `BeforeInstallPromptEvent`
 - **Gotcha:** `BeforeInstallPromptEvent` es API no estándar de Chromium — tipada localmente, no augmenta `Window` global. `navigator.standalone` (iOS Safari) requiere `@ts-expect-error`.
 
+### ProductImage — `shared/components/ProductImage/`
+
+- **Archivos:** `ProductImage.tsx`, `ProductImage.types.ts`, `ProductImage.test.tsx`, `index.ts`
+- **Descripción:** Wrapper de `next/image` con `aspect-ratio` fijo + placeholder visual cuando `src` está ausente o falla. **Previene CLS** (Cumulative Layout Shift) reservando el espacio del thumbnail desde el primer paint. El placeholder usa un ícono SVG de "tienda" con gradient cálido sutil (`from-foreground/[0.04] via-transparent to-brand-primary/[0.06]`).
+- **API:** `<ProductImage src? alt aspect? rounded? sizeClassName? sizes? priority? className? />`
+  - `aspect`: `"square" | "4/3" | "16/9"`. Default `"square"`.
+  - `rounded`: `"md" | "lg" | "xl" | "2xl" | "card"`. Default `"lg"`.
+  - `sizeClassName`: clase Tailwind de tamaño (ej. `"size-14"`, `"size-20"`).
+- **Constantes exportadas:** `PRODUCT_IMAGE_ASPECT`, `PRODUCT_IMAGE_RADIUS`
+- **Tipos exportados:** `ProductImageProps`, `ProductImageAspect`, `ProductImageRadius`
+- **Usado en:** `features/map/components/StoreCard.tsx`, `features/map/components/StoreDetailSheet/{StoreDetailSheet,ProductRow}.tsx`, `features/cart/components/CartDrawer/CartDrawer.tsx`, `features/orders/components/OrderTracking/OrderTracking.tsx`.
+- **Nota a11y:** el placeholder expone `role="img"` + `aria-label={alt}` para screen readers.
+
+### OrderStatusTimeline — `shared/components/OrderStatusTimeline/`
+
+- **Archivos:** `OrderStatusTimeline.tsx`, `OrderStatusTimeline.types.ts`, `OrderStatusTimeline.test.tsx`, `index.ts`
+- **Descripción:** Stepper vertical para mostrar progreso de cualquier máquina de estados. Renderiza un `<ol>` con dot + línea conectora a la izquierda, label + timestamp opcional a la derecha. Estados visuales: completed (✓ verde + línea sólida), current (dot brand pulsante con halo), pending (dot outline mute), terminal-error (dot rojo destructivo cuando `isTerminalError`).
+- **API:** `<OrderStatusTimeline steps currentKey isTerminalError? className? />`
+  - `steps: ReadonlyArray<{ key: string; label: string; timestamp?: string }>`
+  - `currentKey: string` — debe matchear el `key` del step actual
+  - `isTerminalError`: marca el current step como destructivo (CANCELADO / RECHAZADO / EXPIRADO)
+- **Tipos exportados:** `OrderStatusTimelineProps`, `TimelineStep`
+- **Test contract:** cada `<li>` lleva `data-testid="step-{key}"` + `data-current` + `data-completed` — alineado con los tests E2E existentes de OrderTracking.
+- **Usado en:** `features/orders/components/OrderTracking/OrderTracking.tsx`.
+
 ### LiveMiniMap — `shared/components/LiveMiniMap/`
 
 - **Archivos:** `LiveMiniMap.tsx`, `MapCanvas.tsx`, `UserMarker.tsx`, `VendorMarker.tsx`, `vendors.ts`
