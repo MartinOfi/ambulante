@@ -165,6 +165,22 @@ export const MOTION = {
       from: { opacity: "0", transform: "translateY(8px)" },
       to: { opacity: "1", transform: "translateY(0)" },
     },
+    "sheet-in": {
+      from: { transform: "translateY(100%)" },
+      to: { transform: "translateY(0)" },
+    },
+    "sheet-out": {
+      from: { transform: "translateY(0)" },
+      to: { transform: "translateY(100%)" },
+    },
+    "backdrop-in": {
+      from: { opacity: "0" },
+      to: { opacity: "1" },
+    },
+    "backdrop-out": {
+      from: { opacity: "1" },
+      to: { opacity: "0" },
+    },
   },
 
   /** Animation shorthand strings for `theme.extend.animation`. */
@@ -176,6 +192,22 @@ export const MOTION = {
     "fade-up": {
       keyframe: "fade-up",
       value: "fade-up 200ms ease-out",
+    },
+    "sheet-in": {
+      keyframe: "sheet-in",
+      value: "sheet-in 280ms cubic-bezier(0.32, 0.72, 0, 1)",
+    },
+    "sheet-out": {
+      keyframe: "sheet-out",
+      value: "sheet-out 200ms cubic-bezier(0.4, 0, 1, 1)",
+    },
+    "backdrop-in": {
+      keyframe: "backdrop-in",
+      value: "backdrop-in 220ms ease-out",
+    },
+    "backdrop-out": {
+      keyframe: "backdrop-out",
+      value: "backdrop-out 180ms ease-in",
     },
   },
 } as const;

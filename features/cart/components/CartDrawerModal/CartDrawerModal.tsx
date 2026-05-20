@@ -14,10 +14,9 @@ export function CartDrawerModal({ open, onOpenChange, ...drawerProps }: CartDraw
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           className={cn(
-            "fixed inset-0 z-[60] bg-black/55",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out",
-            "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
-            "motion-reduce:animate-none",
+            "fixed inset-0 z-[60] bg-black/70",
+            "data-[state=open]:motion-safe:animate-backdrop-in",
+            "data-[state=closed]:motion-safe:animate-backdrop-out",
           )}
         />
         <DialogPrimitive.Content
@@ -26,10 +25,8 @@ export function CartDrawerModal({ open, onOpenChange, ...drawerProps }: CartDraw
             "fixed inset-x-0 bottom-0 z-[61] flex max-h-[85dvh] flex-col",
             "rounded-t-sheet border-t border-border bg-surface-elevated shadow-sheet",
             "pb-safe",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out",
-            "data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
-            "data-[state=open]:duration-[250ms] data-[state=closed]:duration-200",
-            "motion-reduce:animate-none",
+            "data-[state=open]:motion-safe:animate-sheet-in",
+            "data-[state=closed]:motion-safe:animate-sheet-out",
             "focus:outline-none",
           )}
         >
