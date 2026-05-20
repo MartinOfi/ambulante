@@ -7,7 +7,44 @@ import { StoreShellContainer } from "./StoreShell.container";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/store/dashboard",
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), back: vi.fn(), refresh: vi.fn() }),
 }));
+
+vi.mock("@/shared/hooks/useCurrentStoreQuery", () => ({
+  useCurrentStoreQuery: () => ({
+    data: {
+      id: "store-1",
+      name: "Sushi Ambulante",
+      kind: "food-truck",
+      ownerId: "550e8400-e29b-41d4-a716-446655440000",
+      status: "open",
+      distanceMeters: 0,
+      location: null,
+      validationStatus: "approved",
+    },
+    isSuccess: true,
+    isLoading: false,
+    isError: false,
+  }),
+}));
+
+vi.mock("@/features/store-shell/hooks/useLocationPublishing", () => ({
+  useLocationPublishing: () => ({ locationStatus: "idle" as const }),
+}));
+
+vi.mock("@/features/store-shell/hooks/useAvailability", () => {
+  return {
+    useAvailability: () => {
+      const isAvailable = useAvailabilityStore.getState().isAvailable;
+      return {
+        isAvailable,
+        isPending: false,
+        toggle: vi.fn(),
+        setAvailable: vi.fn(),
+      };
+    },
+  };
+});
 
 describe("StoreShellContainer", () => {
   beforeEach(() => {
@@ -29,7 +66,8 @@ describe("StoreShellContainer", () => {
         <span />
       </StoreShellContainer>,
     );
-    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveClass("bg-accent");
+    const activeLink = screen.getByRole("link", { name: /dashboard/i });
+    expect(activeLink).toHaveAttribute("aria-current", "page");
   });
 
   it("reflects isAvailable=true from store", () => {
