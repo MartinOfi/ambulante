@@ -182,7 +182,7 @@ describe("StoreDetailSheet", () => {
     expect(onDismiss).toHaveBeenCalledOnce();
   });
 
-  it("uses placeholder image when photoUrl is absent", () => {
+  it("renders the ProductImage placeholder when photoUrl is absent", () => {
     const { photoUrl: _photo, ...withoutPhoto } = MOCK_STORE;
     render(
       <StoreDetailSheet
@@ -194,8 +194,10 @@ describe("StoreDetailSheet", () => {
       />,
     );
 
-    const img = screen.getByRole("img", { name: "Empanadas Don Pedro" });
-    expect(img).toHaveAttribute("src", expect.stringContaining("placeholder"));
+    // ProductImage renders an SVG placeholder via role=img + aria-label when src is undefined.
+    const placeholder = screen.getByRole("img", { name: "Empanadas Don Pedro" });
+    expect(placeholder).toBeInTheDocument();
+    expect(placeholder).toHaveAttribute("data-testid", "product-image-placeholder");
   });
 
   it("does not render tagline element when tagline is absent", () => {
