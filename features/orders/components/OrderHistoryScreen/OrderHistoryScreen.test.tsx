@@ -28,6 +28,22 @@ const MOCK_ORDERS: readonly Order[] = [
 ];
 
 describe("OrderHistoryScreen", () => {
+  it("cada OrderCard es un link navegable al detalle del pedido", () => {
+    render(
+      <OrderHistoryScreen
+        orders={MOCK_ORDERS}
+        isLoading={false}
+        activeStatus={null}
+        onStatusChange={() => undefined}
+      />,
+    );
+
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute("href", "/orders/order-1");
+    expect(links[1]).toHaveAttribute("href", "/orders/order-2");
+  });
+
   it("renders a card for each order", () => {
     render(
       <OrderHistoryScreen
