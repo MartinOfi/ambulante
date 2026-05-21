@@ -366,3 +366,34 @@ Todo archivo nuevo en `shared/repositories/`, `shared/services/*.supabase.ts`, o
 ### 10.7 Parking lot de backend
 
 Toda mejora, optimización o feature descubierta fuera del scope del epic se registra en [`docs/NEXT-TASK.md`](./docs/NEXT-TASK.md) con formato estructurado `NT-NN`. **Nunca** se agrega al epic si no es MVP.
+
+---
+
+## 11. Design system
+
+Dos fuentes de verdad para todo lo visual:
+
+1. **`shared/styles/tokens.ts`** — valores runtime (colores, radii, shadows, fonts). Type-safe, consumido por `tailwind.config.ts` y código TS. Source of truth numérica.
+2. **`docs/DESIGN.md`** — contrato humano: narrativa visual, foundations (incluyendo §11.1 abajo), do's/don'ts, agent prompt guide. Referencia `tokens.ts` por nombre (ej. `RADIUS.card`), **nunca duplica valores numéricos**.
+
+**Protocolo (obligatorio antes de tocar UI):**
+
+1. Leer `docs/DESIGN.md` para entender el POV visual y las reglas no negociables.
+2. Si el valor que necesitás (color, radius, shadow, spacing) no existe en `tokens.ts` → **agregarlo al token, no hardcodearlo** en el componente.
+3. Si se agrega un token nuevo o un componente reutilizable → documentar también en `docs/DESIGN.md` (sección Components) y `shared/REGISTRY-detail/ui.md`.
+
+### 11.1 Mobile-first (NO negociable)
+
+**Toda la app es mobile-first.** Diseño, layout, breakpoints, decisiones de jerarquía, densidad y touch targets se piensan primero en mobile (≥360px) y se escalan hacia arriba con prefijos Tailwind (`sm:`, `md:`, `lg:`).
+
+**Reglas duras:**
+
+1. **Defaults sin prefijo = mobile.** `md:`/`lg:` solo para *escalar* hacia desktop, nunca para "arreglar" desktop primero.
+2. **Touch targets ≥ 44×44px** (Apple HIG) en mobile siempre. Botones más chicos requieren `hitSlop` equivalente (padding del wrapper).
+3. **Prohibido scroll horizontal** en mobile. Si el contenido no entra, partir / truncar / wrap, nunca overflow-x.
+4. **Tipografía mínima 16px en body** mobile para evitar zoom automático de iOS.
+5. **`pb-safe` + `pt-safe`** en elementos fijos que tocan los bordes del viewport (bottom nav, top header sticky).
+6. **Probar en 360×640 (Android chico) y 390×844 (iPhone moderno) antes de claim de "listo"**. Si no se probó en mobile, no está hecho.
+7. **Desktop es un upgrade visual**, no la experiencia base. Sidebars, multi-columna y grids amplios viven detrás de `md:`+.
+
+**Excepciones:** páginas de admin (`app/(admin)/...`) son desktop-first por contexto de uso (herramienta interna). Eso queda explícito en el design doc por excepción, no por default.
