@@ -13,6 +13,9 @@ import { useAvailability } from "@/features/store-shell/hooks/useAvailability";
 import { useLocationPublishing } from "@/features/store-shell/hooks/useLocationPublishing";
 import { StoreShell } from "./StoreShell";
 
+const AVAILABILITY_ON_TOAST_ID = "availability-toggle-on";
+const AVAILABILITY_OFF_TOAST_ID = "availability-toggle-off";
+
 export interface StoreShellContainerProps {
   readonly children: ReactNode;
 }
@@ -28,13 +31,21 @@ export function StoreShellContainer({ children }: StoreShellContainerProps) {
   const handleToggleAvailability = () => {
     const willBeAvailable = !isAvailable;
     toggle();
+    // Cada estado usa su propio id: dismiss del id opuesto cierra solo el
+    // toast contrario (si estaba visible) sin afectar otros toasts de la app.
+    // Reusar el mismo id para el mismo estado evita apilados al togglear varias
+    // veces consecutivas el mismo lado.
     if (willBeAvailable) {
+      toast.dismiss(AVAILABILITY_OFF_TOAST_ID);
       toast.success(t("toastOnTitle"), {
+        id: AVAILABILITY_ON_TOAST_ID,
         description: t("toastOnDescription"),
         duration: 4500,
       });
     } else {
+      toast.dismiss(AVAILABILITY_ON_TOAST_ID);
       toast(t("toastOffTitle"), {
+        id: AVAILABILITY_OFF_TOAST_ID,
         description: t("toastOffDescription"),
         duration: 3500,
       });
