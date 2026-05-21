@@ -13,7 +13,7 @@ export function RadiusFilterChips({ value, onChange }: RadiusFilterChipsProps) {
     <div
       role="radiogroup"
       aria-label="Radio de búsqueda"
-      className="flex h-11 items-center rounded-full bg-surface-elevated p-1 shadow-sheet ring-1 ring-border"
+      className="flex items-center rounded-full bg-surface-elevated p-1 shadow-sheet ring-1 ring-border"
     >
       {RADIUS_OPTIONS.map((opt) => {
         const active = opt.value === value;
@@ -25,7 +25,7 @@ export function RadiusFilterChips({ value, onChange }: RadiusFilterChipsProps) {
             aria-checked={active}
             onClick={() => onChange(opt.value)}
             className={cn(
-              "h-9 min-w-chip rounded-full px-3 font-display text-sm font-semibold transition-all duration-200",
+              "inline-flex h-11 min-w-chip items-center justify-center rounded-full px-3 font-display text-sm font-semibold transition-all duration-200",
               active ? "bg-brand text-white shadow-pin" : "text-muted hover:text-foreground",
             )}
           >

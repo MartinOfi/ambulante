@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BookOpen, User, Inbox, BarChart2 } from "lucide-react";
 
-import { AvailabilityToggle } from "@/features/store-shell";
 import { ORDER_STATUS } from "@/shared/constants/order";
 import { OrderCard } from "@/features/orders/components/OrderCard";
 import type { StoreDashboardProps } from "./StoreDashboard.types";
@@ -16,35 +15,14 @@ const QUICK_LINKS = [
 const ACTIVE_STATUSES: ReadonlySet<string> = new Set([ORDER_STATUS.ENVIADO, ORDER_STATUS.RECIBIDO]);
 
 export function StoreDashboard({
-  isAvailable,
-  locationStatus,
   incomingOrders,
   isLoadingOrders,
-  onToggleAvailability,
-  toggleDisabled,
   notificationOptInSlot,
 }: StoreDashboardProps) {
   const activeOrders = incomingOrders.filter((o) => ACTIVE_STATUSES.has(o.status));
 
   return (
     <main className="mx-auto max-w-lg space-y-6 p-4">
-      <section aria-labelledby="status-heading">
-        <h2
-          id="status-heading"
-          className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground"
-        >
-          Estado
-        </h2>
-        <div className="rounded-xl border bg-card p-4 shadow-sm">
-          <AvailabilityToggle
-            isAvailable={isAvailable}
-            locationStatus={locationStatus}
-            onToggle={onToggleAvailability}
-            disabled={toggleDisabled}
-          />
-        </div>
-      </section>
-
       <section aria-labelledby="orders-heading">
         <h2
           id="orders-heading"

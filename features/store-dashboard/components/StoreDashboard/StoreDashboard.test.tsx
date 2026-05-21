@@ -1,7 +1,6 @@
 import React from "react";
 import { screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 
 import { render } from "@/shared/test-utils";
 import { ORDER_STATUS } from "@/shared/constants/order";
@@ -29,28 +28,11 @@ const MOCK_ORDER_FINALIZADO: Order = {
 };
 
 const DEFAULT_PROPS = {
-  isAvailable: false,
-  locationStatus: "idle" as const,
   incomingOrders: [],
   isLoadingOrders: false,
-  onToggleAvailability: vi.fn(),
 };
 
 describe("StoreDashboard", () => {
-  it("renders availability toggle", () => {
-    render(<StoreDashboard {...DEFAULT_PROPS} />);
-    expect(screen.getByRole("switch")).toBeInTheDocument();
-  });
-
-  it("calls onToggleAvailability when toggle is clicked", async () => {
-    const user = userEvent.setup();
-    const onToggle = vi.fn();
-    render(<StoreDashboard {...DEFAULT_PROPS} onToggleAvailability={onToggle} />);
-
-    await user.click(screen.getByRole("switch"));
-    expect(onToggle).toHaveBeenCalledOnce();
-  });
-
   it("shows loading state while fetching orders", () => {
     render(<StoreDashboard {...DEFAULT_PROPS} isLoadingOrders />);
     expect(screen.getByText(/cargando pedidos/i)).toBeInTheDocument();
@@ -79,8 +61,8 @@ describe("StoreDashboard", () => {
     expect(screen.getByRole("link", { name: /perfil/i })).toBeInTheDocument();
   });
 
-  it("marks switch as checked when store is available", () => {
-    render(<StoreDashboard {...DEFAULT_PROPS} isAvailable />);
-    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+  it("does not render the AvailabilityToggle (now provided by StoreShell header)", () => {
+    render(<StoreDashboard {...DEFAULT_PROPS} />);
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
   });
 });
