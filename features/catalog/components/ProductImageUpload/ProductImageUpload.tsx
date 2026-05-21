@@ -63,7 +63,7 @@ export function ProductImageUpload({
           onChange={(e) => onUrlInputChange(e.target.value)}
           onBlur={() => onUrlInputCommit(urlInputValue)}
           onKeyDown={handleUrlKeyDown}
-          className="h-8 text-sm"
+          className="text-base"
           aria-label="URL de imagen"
           disabled={uploadState === "uploading"}
         />

@@ -145,9 +145,9 @@ export function StoreProfileForm({ defaultValues, onSubmit, isPending }: StorePr
                             : [...current, day];
                           field.onChange(next);
                         }}
-                        className={`rounded-md border px-3 py-1 text-sm transition-colors ${
+                        className={`rounded-md border px-3 py-3 text-sm transition-colors ${
                           checked
-                            ? "border-brand bg-brand text-white"
+                            ? "border-brand bg-brand text-primary-foreground"
                             : "border-border bg-surface text-foreground"
                         }`}
                       >

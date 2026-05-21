@@ -79,7 +79,7 @@ export function StoreDashboard({
         >
           Accesos rápidos
         </h2>
-        <nav aria-label="Accesos rápidos" className="grid grid-cols-3 gap-3">
+        <nav aria-label="Accesos rápidos" className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {QUICK_LINKS.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}

@@ -19,7 +19,7 @@ export function StoreProfilePageContainer() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-dvh items-center justify-center">
         <p className="text-muted-foreground">Cargando perfil…</p>
       </div>
     );
@@ -27,7 +27,7 @@ export function StoreProfilePageContainer() {
 
   if (isError || profile === undefined) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-dvh items-center justify-center">
         <p className="text-destructive">No se pudo cargar el perfil. Intentá de nuevo.</p>
       </div>
     );
