@@ -28,24 +28,22 @@ export function ProductCard({ product, onEdit, onDelete, isDeleting = false }: P
       <CardFooter className="gap-2">
         <Button
           variant="outline"
-          size="sm"
           className="flex-1"
           aria-label={`Editar ${product.name}`}
           onClick={() => onEdit(product.id)}
           disabled={isDeleting}
         >
-          <Pencil className="mr-1 size-3" />
+          <Pencil className="mr-1 size-4" />
           Editar
         </Button>
         <Button
           variant="destructive"
-          size="sm"
           className="flex-1"
           aria-label={`Eliminar ${product.name}`}
           onClick={() => onDelete(product.id)}
           disabled={isDeleting}
         >
-          <Trash2 className="mr-1 size-3" />
+          <Trash2 className="mr-1 size-4" />
           {isDeleting ? "Eliminando…" : "Eliminar"}
         </Button>
       </CardFooter>

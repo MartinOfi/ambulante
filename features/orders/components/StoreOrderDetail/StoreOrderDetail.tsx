@@ -47,43 +47,46 @@ export function StoreOrderDetail({
   return (
     <div className="mx-auto max-w-lg space-y-6">
       <div className="flex items-center gap-3">
-        <Link href={ROUTES.store.orders} className="text-zinc-500 hover:text-zinc-700">
+        <Link
+          href={ROUTES.store.orders}
+          className="-ml-2 rounded-md p-2 text-muted-foreground hover:text-foreground"
+        >
           <ArrowLeft className="h-5 w-5" aria-label="Volver a pedidos" />
         </Link>
         <h1 className="text-xl font-semibold">Detalle del pedido</h1>
       </div>
 
       <div
-        className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm"
+        className="rounded-xl border border-border bg-surface-elevated p-5 shadow-sm"
         data-order-status={order.status}
       >
         <div className="flex items-center justify-between">
-          <span className="font-mono text-sm text-zinc-500">{formatOrderId(order.id)}</span>
+          <span className="font-mono text-sm text-muted-foreground">{formatOrderId(order.id)}</span>
           <span className={`rounded-full px-3 py-1 text-sm font-medium ${colorClass}`}>
             {statusLabel}
           </span>
         </div>
 
-        <ul className="mt-4 space-y-2 border-t border-zinc-100 pt-4">
+        <ul className="mt-4 space-y-2 border-t border-border/50 pt-4">
           {order.items.map((item) => (
             <li key={item.productId} className="flex items-center justify-between text-sm">
-              <span className="text-zinc-700">
+              <span className="text-foreground">
                 {item.quantity}× {item.productName}
               </span>
-              <span className="text-zinc-500">
+              <span className="text-muted-foreground">
                 ${(item.productPriceArs * item.quantity).toLocaleString("es-AR")}
               </span>
             </li>
           ))}
         </ul>
 
-        <div className="mt-3 flex justify-between border-t border-zinc-100 pt-3 font-semibold">
+        <div className="mt-3 flex justify-between border-t border-border/50 pt-3 font-semibold">
           <span>Total</span>
           <span>${total.toLocaleString("es-AR")}</span>
         </div>
 
         {order.notes !== undefined && (
-          <p className="mt-3 rounded-lg bg-zinc-50 p-3 text-sm text-zinc-500 italic">
+          <p className="mt-3 rounded-lg bg-surface p-3 text-sm text-muted-foreground italic">
             &ldquo;{order.notes}&rdquo;
           </p>
         )}

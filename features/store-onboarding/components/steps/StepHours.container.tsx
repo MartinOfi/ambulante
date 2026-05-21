@@ -62,9 +62,9 @@ export function StepHours({ defaultValues, onNext, onBack, isLoading = false }: 
                           : [...field.value, day];
                         field.onChange(next);
                       }}
-                      className={`rounded-md border px-3 py-1.5 text-sm font-medium transition-colors ${
+                      className={`rounded-md border px-3 py-3 text-sm font-medium transition-colors ${
                         selected
-                          ? "border-brand bg-brand text-white"
+                          ? "border-brand bg-brand text-primary-foreground"
                           : "border-border bg-surface text-foreground hover:bg-muted"
                       }`}
                     >
