@@ -37,15 +37,15 @@ export function SuspendConfirmDialog({
           <DialogTitle>Suspender usuario</DialogTitle>
           <DialogDescription>
             ¿Seguro que querés suspender a{" "}
-            <span className="font-medium text-[hsl(var(--foreground))]">{userEmail}</span>? Se
-            cancelarán todos sus pedidos activos.
+            <span className="font-medium text-foreground">{userEmail}</span>? Se cancelarán todos
+            sus pedidos activos.
           </DialogDescription>
         </DialogHeader>
 
         <div>
           <label
             htmlFor="suspend-reason"
-            className="mb-1 block text-xs font-medium text-[hsl(var(--foreground))]"
+            className="mb-1 block text-xs font-medium text-foreground"
           >
             Motivo de la suspensión
           </label>
@@ -56,10 +56,10 @@ export function SuspendConfirmDialog({
             onChange={(event) => onReasonChange(event.target.value)}
             disabled={isPending}
             placeholder="Ej. comportamiento abusivo confirmado por moderación"
-            className="mb-2 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface))] px-3 py-2 text-sm text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]"
+            className="mb-2 w-full rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           />
           {errorMessage !== null && (
-            <p role="alert" className="mb-2 text-xs text-[hsl(var(--destructive))]">
+            <p role="alert" className="mb-2 text-xs text-destructive">
               {errorMessage}
             </p>
           )}

@@ -33,9 +33,9 @@ export function UserDetailPage({
   if (isLoading) {
     return (
       <div className="space-y-4">
-        <div className="h-6 w-32 animate-pulse rounded bg-[hsl(var(--surface))]" />
-        <div className="h-32 animate-pulse rounded-lg bg-[hsl(var(--surface))]" />
-        <div className="h-48 animate-pulse rounded-lg bg-[hsl(var(--surface))]" />
+        <div className="h-6 w-32 animate-pulse rounded bg-surface" />
+        <div className="h-32 animate-pulse rounded-lg bg-surface" />
+        <div className="h-48 animate-pulse rounded-lg bg-surface" />
       </div>
     );
   }
@@ -48,7 +48,7 @@ export function UserDetailPage({
         </Button>
         <div
           role="alert"
-          className="rounded-lg border border-[hsl(var(--destructive))] bg-[hsl(var(--destructive)/.1)] px-4 py-3 text-sm text-[hsl(var(--destructive))]"
+          className="rounded-lg border border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
           {errorMessage ?? "Usuario no encontrado."}
         </div>
@@ -69,28 +69,25 @@ export function UserDetailPage({
       {mutationErrorMessage !== null && (
         <div
           role="alert"
-          className="rounded-lg border border-[hsl(var(--destructive))] bg-[hsl(var(--destructive)/.1)] px-4 py-3 text-sm text-[hsl(var(--destructive))]"
+          className="rounded-lg border border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
           {mutationErrorMessage}
         </div>
       )}
 
-      <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-elevated))] p-6">
+      <div className="rounded-lg border border-border bg-surface-elevated p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-[hsl(var(--foreground))]">
+            <h1 className="text-2xl font-semibold text-foreground">
               {user.displayName ?? "Sin nombre"}
             </h1>
-            <p className="mt-1 text-sm text-[hsl(var(--muted))]">{user.email}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{user.email}</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Badge variant="outline">{ROLE_LABELS[user.role]}</Badge>
               {isSuspended ? (
                 <Badge variant="destructive">Suspendido</Badge>
               ) : (
-                <Badge
-                  variant="outline"
-                  className="border-[hsl(var(--success))] text-[hsl(var(--success))]"
-                >
+                <Badge variant="outline" className="border-success text-success">
                   Activo
                 </Badge>
               )}
@@ -121,7 +118,7 @@ export function UserDetailPage({
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold text-[hsl(var(--foreground))]">
+        <h2 className="mb-3 text-lg font-semibold text-foreground">
           Pedidos del usuario ({orders.length})
         </h2>
         <UserOrdersTable orders={orders} />

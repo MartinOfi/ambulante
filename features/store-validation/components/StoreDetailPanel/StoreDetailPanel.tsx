@@ -18,7 +18,7 @@ export function StoreDetailPanel({
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="flex items-start gap-4">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-zinc-100">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-lg bg-surface">
           <Image
             src={store.photoUrl ?? PLACEHOLDER_STORE_PHOTO_URL}
             alt={store.name}
@@ -29,21 +29,21 @@ export function StoreDetailPanel({
         </div>
 
         <div className="flex-1">
-          <h2 className="text-lg font-semibold text-zinc-900">{store.name}</h2>
+          <h2 className="text-lg font-semibold text-foreground">{store.name}</h2>
           {store.tagline !== undefined && (
-            <p className="mt-1 text-sm text-zinc-500">{store.tagline}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{store.tagline}</p>
           )}
-          <p className="mt-1 text-xs text-zinc-400">{store.kind}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{store.kind}</p>
         </div>
       </div>
 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-        <dt className="text-zinc-500">Precio desde</dt>
-        <dd className="font-medium text-zinc-900">
+        <dt className="text-muted-foreground">Precio desde</dt>
+        <dd className="font-medium text-foreground">
           ${(store.priceFromArs ?? 0).toLocaleString("es-AR")}
         </dd>
-        <dt className="text-zinc-500">Distancia</dt>
-        <dd className="font-medium text-zinc-900">{store.distanceMeters}m</dd>
+        <dt className="text-muted-foreground">Distancia</dt>
+        <dd className="font-medium text-foreground">{store.distanceMeters}m</dd>
       </dl>
 
       {validationDocsSlot !== undefined ? (
@@ -54,7 +54,7 @@ export function StoreDetailPanel({
         >
           <h3
             id="validation-docs-heading"
-            className="text-sm font-semibold uppercase tracking-wide text-zinc-500"
+            className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
           >
             Documentos de validación
           </h3>

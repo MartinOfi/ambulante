@@ -29,7 +29,7 @@ export function AuditLogSearch({ onSearch, isSearching }: AuditLogSearchProps) {
         <div className="flex-1">
           <label
             htmlFor="audit-order-id"
-            className="mb-1 block text-sm font-medium text-[hsl(var(--foreground))]"
+            className="mb-1 block text-sm font-medium text-foreground"
           >
             ID del pedido
           </label>
@@ -51,11 +51,7 @@ export function AuditLogSearch({ onSearch, isSearching }: AuditLogSearchProps) {
         </div>
       </div>
       {errors.orderId && (
-        <p
-          id="audit-order-id-error"
-          role="alert"
-          className="text-sm text-[hsl(var(--destructive))]"
-        >
+        <p id="audit-order-id-error" role="alert" className="text-sm text-destructive">
           {errors.orderId.message}
         </p>
       )}

@@ -18,7 +18,7 @@ const STATUS_OPTIONS: ReadonlyArray<{ value: StatusFilter; label: string }> = [
 ];
 
 const SELECT_CLASSES =
-  "rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface))] px-3 py-2 text-sm text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]";
+  "rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary";
 
 export function UserFiltersBar({
   roleFilter,
@@ -36,7 +36,7 @@ export function UserFiltersBar({
         onChange={(event) => onSearchChange(event.target.value)}
         placeholder="Buscar por email o nombre…"
         aria-label="Buscar usuario"
-        className="min-w-0 flex-1 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface))] px-3 py-2 text-sm text-[hsl(var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[hsl(var(--primary))]"
+        className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-2 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
       />
       <select
         value={roleFilter}

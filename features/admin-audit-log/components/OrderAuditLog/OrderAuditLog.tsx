@@ -11,7 +11,7 @@ function LoadingSkeleton() {
       aria-label="Cargando..."
     >
       {["s0", "s1", "s2"].map((key) => (
-        <div key={key} className="h-16 animate-pulse rounded-lg bg-[hsl(var(--border))]" />
+        <div key={key} className="h-16 animate-pulse rounded-lg bg-border" />
       ))}
     </div>
   );
@@ -19,7 +19,7 @@ function LoadingSkeleton() {
 
 function IdleHint() {
   return (
-    <p className="text-sm text-[hsl(var(--muted))]">
+    <p className="text-sm text-muted-foreground">
       Ingresá el id de un pedido para ver su historial de transiciones.
     </p>
   );
@@ -29,7 +29,7 @@ function ErrorBanner({ message }: { readonly message: string }) {
   return (
     <p
       role="alert"
-      className="rounded-lg border border-[hsl(var(--destructive)/0.4)] bg-[hsl(var(--destructive)/0.08)] px-4 py-3 text-sm text-[hsl(var(--destructive))]"
+      className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
     >
       {message}
     </p>
@@ -38,7 +38,7 @@ function ErrorBanner({ message }: { readonly message: string }) {
 
 function NotFoundMessage() {
   return (
-    <p className="text-sm text-[hsl(var(--muted))]">
+    <p className="text-sm text-muted-foreground">
       No se encontraron transiciones para este pedido.
     </p>
   );
@@ -48,10 +48,8 @@ export function OrderAuditLog({ result, isSearching, error, onSearch }: OrderAud
   return (
     <main className="flex flex-col gap-6 p-6 max-w-2xl">
       <header>
-        <h1 className="text-2xl font-semibold text-[hsl(var(--foreground))]">
-          Historial de pedidos
-        </h1>
-        <p className="mt-1 text-sm text-[hsl(var(--muted))]">
+        <h1 className="text-2xl font-semibold text-foreground">Historial de pedidos</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Buscá un pedido por ID para ver el timeline completo de transiciones.
         </p>
       </header>
@@ -69,7 +67,7 @@ export function OrderAuditLog({ result, isSearching, error, onSearch }: OrderAud
 
         {!isSearching && error === null && result != null && (
           <div className="flex flex-col gap-4">
-            <h2 className="text-base font-semibold text-[hsl(var(--foreground))]">
+            <h2 className="text-base font-semibold text-foreground">
               Pedido: <span className="font-mono text-sm">{result.orderId}</span>
             </h2>
             <TransitionTimeline entries={result.entries} />

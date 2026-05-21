@@ -52,7 +52,7 @@ export function RejectStoreDialog({
           <div className="mb-4">
             <label
               htmlFor="rejection-reason"
-              className="mb-1 block text-sm font-medium text-[hsl(var(--foreground))]"
+              className="mb-1 block text-sm font-medium text-foreground"
             >
               Motivo de rechazo
             </label>
@@ -61,10 +61,10 @@ export function RejectStoreDialog({
               {...register("reason")}
               rows={4}
               disabled={isSubmitting}
-              className="w-full rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface))] px-3 py-2 text-sm text-[hsl(var(--foreground))] focus:border-[hsl(var(--primary))] focus:outline-none focus:ring-1 focus:ring-[hsl(var(--primary))] disabled:opacity-50"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-base text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
             />
             {errors.reason && (
-              <p role="alert" className="mt-1 text-xs text-[hsl(var(--destructive))]">
+              <p role="alert" className="mt-1 text-xs text-destructive">
                 {errors.reason.message}
               </p>
             )}

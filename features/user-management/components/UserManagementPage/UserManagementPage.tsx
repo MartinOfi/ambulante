@@ -31,10 +31,8 @@ export function UserManagementPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-[hsl(var(--foreground))]">
-          Gestión de usuarios
-        </h1>
-        <p className="mt-1 text-sm text-[hsl(var(--muted))]">
+        <h1 className="text-2xl font-semibold text-foreground">Gestión de usuarios</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Suspendé o reactivá cuentas de clientes y tiendas.
         </p>
       </div>
@@ -51,7 +49,7 @@ export function UserManagementPage({
       {errorMessage !== null && (
         <div
           role="alert"
-          className="rounded-lg border border-[hsl(var(--destructive))] bg-[hsl(var(--destructive)/.1)] px-4 py-3 text-sm text-[hsl(var(--destructive))]"
+          className="rounded-lg border border-destructive bg-destructive/10 px-4 py-3 text-sm text-destructive"
         >
           {errorMessage}
         </div>
@@ -60,7 +58,7 @@ export function UserManagementPage({
       {isLoading ? (
         <div className="space-y-3">
           {["sk-0", "sk-1", "sk-2", "sk-3", "sk-4"].map((key) => (
-            <div key={key} className="h-14 animate-pulse rounded-lg bg-[hsl(var(--surface))]" />
+            <div key={key} className="h-14 animate-pulse rounded-lg bg-surface" />
           ))}
         </div>
       ) : (
@@ -75,20 +73,20 @@ export function UserManagementPage({
 
       <nav
         aria-label="Paginación"
-        className="flex items-center justify-between border-t border-[hsl(var(--border))] pt-4"
+        className="flex items-center justify-between border-t border-border pt-4"
       >
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="rounded-md px-3 py-1.5 text-sm font-medium text-[hsl(var(--foreground))] hover:bg-[hsl(var(--surface))] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
         >
           Anterior
         </button>
-        <span className="text-sm text-[hsl(var(--muted))]">Página {currentPage}</span>
+        <span className="text-sm text-muted-foreground">Página {currentPage}</span>
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={!hasNextPage}
-          className="rounded-md px-3 py-1.5 text-sm font-medium text-[hsl(var(--foreground))] hover:bg-[hsl(var(--surface))] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-md px-3 py-1.5 text-sm font-medium text-foreground hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40"
         >
           Siguiente
         </button>
