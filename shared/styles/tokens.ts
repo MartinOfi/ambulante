@@ -134,6 +134,10 @@ export const SHADOWS = {
   "card-brutal": "4px 4px 0 0 hsl(var(--foreground))",
   /** Brutalist card offset — reduced on hover to simulate press. */
   "card-brutal-hover": "2px 2px 0 0 hsl(var(--foreground))",
+  /** Soft success halo — used on small status dots ("GPS activo", live markers). */
+  "glow-success-sm": "0 0 8px hsl(var(--success) / 0.55)",
+  /** Medium success halo — used on the AvailabilityToggle switch when active. */
+  "glow-success-md": "0 0 12px hsl(var(--success) / 0.35)",
 } as const;
 
 // ─── Motion ───────────────────────────────────────────────────────────────────

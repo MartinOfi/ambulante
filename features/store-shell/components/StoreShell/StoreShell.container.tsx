@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 
 import { useCurrentStoreQuery } from "@/shared/hooks/useCurrentStoreQuery";
 import { ROUTES } from "@/shared/constants/routes";
@@ -21,6 +23,23 @@ export function StoreShellContainer({ children }: StoreShellContainerProps) {
   const storeQuery = useCurrentStoreQuery();
   const { isAvailable, toggle } = useAvailability();
   const { locationStatus } = useLocationPublishing();
+  const t = useTranslations("StoreShell.AvailabilityToggle");
+
+  const handleToggleAvailability = () => {
+    const willBeAvailable = !isAvailable;
+    toggle();
+    if (willBeAvailable) {
+      toast.success(t("toastOnTitle"), {
+        description: t("toastOnDescription"),
+        duration: 4500,
+      });
+    } else {
+      toast(t("toastOffTitle"), {
+        description: t("toastOffDescription"),
+        duration: 3500,
+      });
+    }
+  };
 
   useEffect(() => {
     if (!storeQuery.isSuccess) return;
@@ -56,7 +75,7 @@ export function StoreShellContainer({ children }: StoreShellContainerProps) {
       activePath={pathname}
       isAvailable={isAvailable}
       locationStatus={locationStatus}
-      onToggleAvailability={toggle}
+      onToggleAvailability={handleToggleAvailability}
     >
       {children}
     </StoreShell>

@@ -444,6 +444,11 @@
       "unavailable": "No disponible",
       "ariaAvailable": "Disponible",
       "ariaUnavailable": "No disponible",
+      "toastOnTitle": "¡Tienda activa!",
+      "toastOnDescription": "A partir de ahora los clientes pueden verte en el mapa y hacerte pedidos.",
+      "toastOffTitle": "Tienda cerrada",
+      "toastOffDescription": "Dejaste de ser visible en el mapa. Los pedidos ya aceptados siguen activos.",
+      "gpsError": "Error de GPS — revisá permisos de ubicación",
       "locationStatus": {
         "publishing": "GPS activo",
         "stale": "GPS desactualizado",

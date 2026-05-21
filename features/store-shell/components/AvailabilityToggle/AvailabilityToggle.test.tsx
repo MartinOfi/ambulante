@@ -16,7 +16,7 @@ describe("AvailabilityToggle", () => {
     expect(screen.getByText("Disponible")).toBeInTheDocument();
   });
 
-  it("calls onToggle when the toggle button is clicked", async () => {
+  it("calls onToggle when the switch is clicked", async () => {
     const onToggle = vi.fn();
     renderWithProviders(<AvailabilityToggle isAvailable={false} onToggle={onToggle} />);
     await userEvent.click(screen.getByRole("switch"));
@@ -33,32 +33,64 @@ describe("AvailabilityToggle", () => {
     expect(screen.getByRole("switch")).toBeChecked();
   });
 
-  it("shows 'GPS activo' label when locationStatus is publishing", () => {
-    renderWithProviders(
-      <AvailabilityToggle isAvailable={true} locationStatus="publishing" onToggle={vi.fn()} />,
-    );
-    expect(screen.getByText("GPS activo")).toBeInTheDocument();
-  });
-
-  it("shows 'GPS desactualizado' label when locationStatus is stale", () => {
-    renderWithProviders(
-      <AvailabilityToggle isAvailable={true} locationStatus="stale" onToggle={vi.fn()} />,
-    );
-    expect(screen.getByText("GPS desactualizado")).toBeInTheDocument();
-  });
-
-  it("shows 'Error de GPS' label when locationStatus is error", () => {
-    renderWithProviders(
-      <AvailabilityToggle isAvailable={true} locationStatus="error" onToggle={vi.fn()} />,
-    );
-    expect(screen.getByText("Error de GPS")).toBeInTheDocument();
-  });
-
-  it("shows no location label when locationStatus is idle", () => {
+  it("does not show any GPS chip when locationStatus is idle", () => {
     renderWithProviders(
       <AvailabilityToggle isAvailable={true} locationStatus="idle" onToggle={vi.fn()} />,
     );
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.queryByText(/GPS/)).not.toBeInTheDocument();
+  });
+
+  it("does not show GPS chip when locationStatus is publishing (silent state)", () => {
+    renderWithProviders(
+      <AvailabilityToggle isAvailable={true} locationStatus="publishing" onToggle={vi.fn()} />,
+    );
+    expect(screen.queryByText(/GPS/)).not.toBeInTheDocument();
+  });
+
+  it("does not show GPS chip when locationStatus is stale (silent state)", () => {
+    renderWithProviders(
+      <AvailabilityToggle isAvailable={true} locationStatus="stale" onToggle={vi.fn()} />,
+    );
+    expect(screen.queryByText(/GPS/)).not.toBeInTheDocument();
+  });
+
+  it("shows error chip with role=alert when locationStatus is error", () => {
+    renderWithProviders(
+      <AvailabilityToggle isAvailable={true} locationStatus="error" onToggle={vi.fn()} />,
+    );
+    const alert = screen.getByRole("alert");
+    expect(alert).toBeInTheDocument();
+    expect(alert.textContent).toContain("Error de GPS");
+  });
+
+  it("error chip uses destructive token class", () => {
+    renderWithProviders(
+      <AvailabilityToggle isAvailable={true} locationStatus="error" onToggle={vi.fn()} />,
+    );
+    const alert = screen.getByRole("alert");
+    expect(alert.className).toContain("text-destructive");
+  });
+
+  it("does not call onToggle when disabled", async () => {
+    const onToggle = vi.fn();
+    renderWithProviders(<AvailabilityToggle isAvailable={false} onToggle={onToggle} disabled />);
+    await userEvent.click(screen.getByRole("switch"));
+    expect(onToggle).not.toHaveBeenCalled();
+  });
+
+  it("switch has disabled attribute when disabled prop is true", () => {
+    renderWithProviders(<AvailabilityToggle isAvailable={false} onToggle={vi.fn()} disabled />);
+    expect(screen.getByRole("switch")).toBeDisabled();
+  });
+
+  it("switch has an accessible label that reflects state", () => {
+    const { rerender } = renderWithProviders(
+      <AvailabilityToggle isAvailable={false} onToggle={vi.fn()} />,
+    );
+    expect(screen.getByRole("switch")).toHaveAccessibleName("No disponible");
+
+    rerender(<AvailabilityToggle isAvailable={true} onToggle={vi.fn()} />);
+    expect(screen.getByRole("switch")).toHaveAccessibleName("Disponible");
   });
 });
