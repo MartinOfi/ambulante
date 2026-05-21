@@ -25,7 +25,7 @@ export function LocationDenied({ onRetry, onManualSearch }: Props) {
         >
           Necesitamos saber dónde estás
         </h1>
-        <p className="text-sm text-muted">
+        <p className="text-base text-muted">
           Ambulante usa tu ubicación para mostrarte las tiendas que están cerca tuyo ahora mismo. No
           la compartimos con nadie hasta que envíes un pedido.
         </p>

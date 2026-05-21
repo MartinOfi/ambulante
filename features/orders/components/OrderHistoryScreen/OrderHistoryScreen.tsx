@@ -49,8 +49,8 @@ export function OrderHistoryScreen({
               key={label}
               aria-pressed={isActive}
               onClick={() => onStatusChange(value)}
-              className={`shrink-0 rounded-full px-3 py-1 text-sm font-medium transition-colors ${
-                isActive ? "bg-amber-500 text-white" : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
+              className={`inline-flex h-11 shrink-0 items-center rounded-full px-3 text-sm font-medium transition-colors ${
+                isActive ? "bg-brand text-white" : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200"
               }`}
             >
               {label}
@@ -61,7 +61,7 @@ export function OrderHistoryScreen({
 
       {orders.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">
-          <p className="text-zinc-500">
+          <p className="text-muted">
             No tenés pedidos{activeStatus !== null ? " con ese estado" : ""}
           </p>
         </div>
@@ -83,7 +83,7 @@ export function OrderHistoryScreen({
             type="button"
             onClick={onLoadMore}
             disabled={isLoadingMore}
-            className="rounded-full bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-200 disabled:opacity-60"
+            className="rounded-full bg-zinc-100 px-4 py-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-200 disabled:opacity-60"
           >
             {isLoadingMore ? "Cargando…" : "Cargar más"}
           </button>
