@@ -51,7 +51,7 @@ export function NearbyBottomSheet({
         aria-label="Expandir o colapsar hoja"
         aria-expanded={snap !== BOTTOM_SHEET_SNAP.COLLAPSED}
         aria-controls="nearby-sheet-content"
-        className="flex h-8 items-center justify-center"
+        className="flex h-11 items-center justify-center"
       >
         <span className="h-1.5 w-12 rounded-full bg-border" />
       </button>
