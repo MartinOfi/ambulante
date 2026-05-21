@@ -10,7 +10,7 @@ export function RejectionReasonDisplay() {
   return (
     <p
       data-testid="rejection-reason"
-      className="max-w-sm rounded-md bg-red-50 px-4 py-3 text-sm text-red-700"
+      className="max-w-sm rounded-md bg-destructive/10 px-4 py-3 text-sm text-destructive"
     >
       {store.rejectionReason}
     </p>

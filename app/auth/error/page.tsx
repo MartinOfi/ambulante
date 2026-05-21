@@ -49,32 +49,32 @@ export default async function AuthErrorPage({ searchParams }: AuthErrorPageProps
   const { title, body } = safeReason != null ? ERROR_MESSAGES[safeReason] : DEFAULT_ERROR;
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-zinc-50 dark:bg-surface px-6 py-12">
-      <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-zinc-900 p-8 shadow-sm border border-zinc-100 dark:border-zinc-800 text-center">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-surface px-6 py-12">
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-surface-elevated p-8 text-center shadow-sm">
         <p className="font-display text-3xl font-bold text-brand mb-1">Ambulante</p>
-        <p className="text-xs font-medium tracking-widest uppercase text-zinc-600 mb-8">
+        <p className="text-xs font-medium uppercase tracking-widest text-muted mb-8">
           Tu mercado en movimiento
         </p>
 
         <div className="mb-6 flex justify-center">
-          <span className="inline-flex size-14 items-center justify-center rounded-full bg-red-50 dark:bg-red-900/20 text-red-500 text-2xl">
+          <span className="inline-flex size-14 items-center justify-center rounded-full bg-destructive/15 text-destructive text-2xl">
             ✕
           </span>
         </div>
 
-        <h1 className="text-lg font-semibold text-zinc-800 dark:text-zinc-100 mb-3">{title}</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8">{body}</p>
+        <h1 className="mb-3 text-lg font-semibold text-foreground">{title}</h1>
+        <p className="mb-8 text-base leading-relaxed text-muted">{body}</p>
 
         <div className="flex flex-col gap-3">
           <Link
             href={ROUTES.auth.login}
-            className="inline-flex w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand/90 transition-colors"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover"
           >
             Ir a iniciar sesión
           </Link>
           <Link
             href={ROUTES.auth.forgotPassword}
-            className="inline-flex w-full items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 px-4 py-2.5 text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-border/40 hover:text-foreground"
           >
             Pedir nuevo enlace de acceso
           </Link>

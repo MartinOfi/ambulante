@@ -12,7 +12,7 @@ export default async function StoreRejectedPage() {
     <div className="flex flex-col items-center justify-center gap-6 py-16 text-center">
       <div
         aria-hidden="true"
-        className="flex size-16 items-center justify-center rounded-full bg-red-100 text-3xl"
+        className="flex size-16 items-center justify-center rounded-full bg-destructive/15 text-3xl text-destructive"
       >
         ✗
       </div>

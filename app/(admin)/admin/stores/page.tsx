@@ -3,8 +3,8 @@ import { StoreValidationQueueContainer } from "@/features/store-validation/compo
 export default function AdminStoresPage() {
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold text-zinc-900">Validación de tiendas</h1>
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <h1 className="text-xl font-semibold text-foreground">Validación de tiendas</h1>
+      <div className="overflow-hidden rounded-xl border border-border bg-surface-elevated">
         <StoreValidationQueueContainer />
       </div>
     </div>

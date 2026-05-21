@@ -19,8 +19,8 @@ export default async function AdminStoreDetailPage({ params }: PageProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold text-zinc-900">Detalle de tienda</h1>
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+      <h1 className="text-xl font-semibold text-foreground">Detalle de tienda</h1>
+      <div className="overflow-hidden rounded-xl border border-border bg-surface-elevated">
         <StoreDetailPanelContainer storeId={parsed.data} />
       </div>
     </div>
