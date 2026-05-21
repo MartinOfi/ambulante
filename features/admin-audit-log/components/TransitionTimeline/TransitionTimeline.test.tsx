@@ -76,7 +76,7 @@ describe("TransitionTimeline", () => {
     const { container } = render(<TransitionTimeline entries={[finishedEntry]} />);
 
     const listItem = container.querySelector("li");
-    expect(listItem?.className).toContain("border-[hsl(var(--success))]");
+    expect(listItem?.className).toContain("border-success");
   });
 
   it("applies distinct styling to terminal RECHAZADO status", () => {
@@ -90,7 +90,7 @@ describe("TransitionTimeline", () => {
     const { container } = render(<TransitionTimeline entries={[rejectedEntry]} />);
 
     const listItem = container.querySelector("li");
-    expect(listItem?.className).toContain("border-[hsl(var(--destructive))]");
+    expect(listItem?.className).toContain("border-destructive");
   });
 
   it("applies distinct styling to CANCELADO status", () => {
@@ -104,7 +104,7 @@ describe("TransitionTimeline", () => {
     const { container } = render(<TransitionTimeline entries={[cancelledEntry]} />);
 
     const listItem = container.querySelector("li");
-    expect(listItem?.className).toContain("border-[hsl(var(--destructive))]");
+    expect(listItem?.className).toContain("border-destructive");
   });
 
   it("applies muted styling to EXPIRADO status", () => {
@@ -118,7 +118,7 @@ describe("TransitionTimeline", () => {
     const { container } = render(<TransitionTimeline entries={[expiredEntry]} />);
 
     const listItem = container.querySelector("li");
-    expect(listItem?.className).toContain("border-[hsl(var(--muted))]");
+    expect(listItem?.className).toContain("border-muted");
   });
 
   it("shows each entry timestamp", () => {

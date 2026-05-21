@@ -508,6 +508,77 @@ Migración `20260507000001_alter_db_app_settings.sql` creada con los dos `ALTER 
 - **Ticket:** —
 - **Notas:** Pre-existente en la implementación de `create()`. Descubierto por code-reviewer durante cierre de B10-A.
 
+---
+
+### NT-46 — Error boundary en `MapScreen` para aislar crashes del feature mapa
+
+- **Categoría:** frontend / reliability
+- **Contexto:** `features/map/components/MapScreen.container.tsx` ejecuta geolocalización + fetch de stores + render de MapLibre. Un crash en cualquiera de esos paths se propaga al root layout porque no hay error boundary. Detectado por CHAT 2 del audit del design system (Fase 1).
+- **Aceptación:** Wrap `MapScreen` con React error boundary o agregar `app/(client)/map/error.tsx` con UX de fallback ("Algo falló cargando el mapa — Recargar"). El usuario puede recargar sin perder estado del resto de la app (sesión, carrito).
+- **Archivos afectados:** `app/(client)/map/error.tsx` (nuevo) o un wrapper en `features/map/components/`.
+- **Estimación:** S
+- **Cuándo retomarlo:** antes de go-live (B14), o si aparece bug report de mapa que tumba toda la app.
+- **Dependencias:** —
+- **Ticket:** —
+- **Notas:** descubierto por audit Fase 1 CHAT 2.
+
+---
+
+### NT-47 — Persistir snap state de `NearbyBottomSheet`
+
+- **Categoría:** frontend / UX
+- **Contexto:** El bottom sheet del mapa (`features/map/components/NearbyBottomSheet.tsx`) tiene 3 snap points (`collapsed/half/full`) que se resetean a `half` cada vez que se monta el componente. Usuarios que navegan al detalle de una tienda y vuelven al mapa pierden su elección de cuánto sheet querían ver. Detectado por CHAT 2 del audit Fase 1.
+- **Aceptación:** Persistir el snap actual via `nuqs` (en URL query) o Zustand atom (en memoria). El primero permite shareable URLs; el segundo es más simple. Decidir basado en si vale la pena exponer el state al URL.
+- **Archivos afectados:** `features/map/components/NearbyBottomSheet.tsx`, posible nuevo store en `shared/stores/map-ui.ts` o `features/map/stores/`.
+- **Estimación:** S
+- **Cuándo retomarlo:** después de NT-46 (mismo feature). Baja prioridad.
+- **Dependencias:** —
+- **Ticket:** —
+- **Notas:** descubierto por audit Fase 1 CHAT 2 (INFO).
+
+---
+
+### NT-48 — Sincronizar PWA `theme_color` con `--brand-primary` runtime
+
+- **Categoría:** frontend / design system
+- **Contexto:** `app/layout.tsx:125` declara `themeColor: "#EA580C"` y `app/manifest.ts:11-12` declara `theme_color: "#EA580C"` y `background_color: "#000000"`. Estos valores son hex literals que **no derivan del design token `--brand-primary`** (que es `21 90% 37%` = `#B34509` light, `21 90% 55%` = `#F3762A` dark). El theme color de la PWA en iOS/Android sería más coherente si matcheara el brand actual.
+- **Aceptación:** O bien (a) actualizar los hex literals para matchear `#B34509` (light brand actual), o (b) declarar dos themeColor (one light, one dark) usando los hex equivalentes de cada token. Documentar que PWA metadata no puede consumir variables CSS y por eso son hex literales (no es violation de la regla de tokens — es limitación de la spec PWA).
+- **Archivos afectados:** `app/layout.tsx`, `app/manifest.ts`.
+- **Estimación:** S
+- **Cuándo retomarlo:** próxima vez que se redefina el brand (o antes de go-live para coherencia visual al instalar la PWA).
+- **Dependencias:** —
+- **Ticket:** —
+- **Notas:** descubierto por audit Fase 2.
+
+---
+
+### NT-49 — Tokens neutrales `surface-subtle` / `text-secondary` (reemplazar `zinc-*` ocasionales)
+
+- **Categoría:** frontend / design system
+- **Contexto:** El audit Fase 1 (CHAT 2 MEDIUM deferred) encontró usos de `bg-zinc-100`, `bg-zinc-200`, `text-zinc-600`, `text-zinc-700` en filter chips de `OrderHistoryScreen`. El reemplazo directo a `bg-muted` / `text-muted-foreground` cambia el tono visual (los `muted` actuales son cálidos sobre la cream surface, los zinc son fríos). Para mantener la jerarquía visual de "neutral pero distinto de muted" hace falta agregar tokens nuevos.
+- **Aceptación:** Agregar tokens `--surface-subtle` (más oscuro que `--surface`, más claro que `--border`) y `--text-secondary` (entre `--foreground` y `--muted`) a `tokens.ts` + `globals.css` light/dark. Reemplazar todas las ocurrencias remanentes de `zinc-*` en `features/orders/components/OrderHistoryScreen` y cualquier otra encontrada.
+- **Archivos afectados:** `shared/styles/tokens.ts`, `app/globals.css`, `tailwind.config.ts`, `features/orders/components/OrderHistoryScreen/OrderHistoryScreen.tsx`.
+- **Estimación:** S
+- **Cuándo retomarlo:** próximo refactor estético del cliente. Decisión de diseño previa: ¿valen la pena 2 tokens nuevos por una jerarquía sutil? Si la respuesta es "no", se sweep todos a `bg-border/40` / `text-muted` y se elimina el debate.
+- **Dependencias:** —
+- **Ticket:** —
+- **Notas:** descubierto por audit Fase 1 CHAT 2 (MEDIUM deferred).
+
+---
+
+### NT-50 — Tokens `auth-string-wire` / `auth-bulb-warm` (decorativo SVG StringLights)
+
+- **Categoría:** frontend / design system
+- **Contexto:** `features/auth/components/AuthCard/StringLights.tsx` usa los colores ámbar `#92400E` y `#FCD34D` para el SVG decorativo del cableado de luces. CHAT 1 del audit fixeó los hex literales reemplazándolos con `text-amber-800` y `text-amber-300` de Tailwind default. Esos colores no existen en `AUTH_COLORS` ni en el sistema de tokens — son palette directa.
+- **Aceptación:** Agregar a `AUTH_COLORS` (en `tokens.ts`) las claves `"string-wire": "#92400E"` y `"bulb-warm": "#FCD34D"`. Mapearlos en `tailwind.config.ts` bajo el namespace `auth` (ej. `text-auth-string-wire`). Actualizar `StringLights.tsx` para usar las clases nuevas.
+- **Archivos afectados:** `shared/styles/tokens.ts`, `tailwind.config.ts`, `features/auth/components/AuthCard/StringLights.tsx`.
+- **Estimación:** XS
+- **Cuándo retomarlo:** próximo refactor estético del auth o cuando alguien redefina la paleta del panel decorativo. Muy baja prioridad — `text-amber-800/300` funciona y es semánticamente claro.
+- **Dependencias:** —
+- **Ticket:** —
+- **Notas:** descubierto por audit Fase 1 CHAT 1 (DEFERRED-2).
+
+---
 
 ## Cómo se alimenta este doc durante la ejecución del epic
 
