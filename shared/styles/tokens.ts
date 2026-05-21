@@ -181,6 +181,13 @@ export const MOTION = {
       from: { opacity: "1" },
       to: { opacity: "0" },
     },
+    "icon-bounce": {
+      "0%, 100%": { transform: "translateY(0)" },
+      "20%": { transform: "translateY(-0.3em)" },
+      "40%": { transform: "translateY(0)" },
+      "60%": { transform: "translateY(-0.1em)" },
+      "80%": { transform: "translateY(0)" },
+    },
   },
 
   /** Animation shorthand strings for `theme.extend.animation`. */
@@ -208,6 +215,10 @@ export const MOTION = {
     "backdrop-out": {
       keyframe: "backdrop-out",
       value: "backdrop-out 180ms ease-in",
+    },
+    "icon-bounce": {
+      keyframe: "icon-bounce",
+      value: "icon-bounce 600ms ease-out",
     },
   },
 } as const;

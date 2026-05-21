@@ -450,7 +450,7 @@
         "error": "Error de GPS"
       }
     },
-    "StoreNav": {
+    "BottomNav": {
       "items": {
         "dashboard": "Dashboard",
         "orders": "Pedidos",
@@ -473,18 +473,16 @@
   },
   "AdminShell": {
     "Header": {
-      "openMenu": "Abrir menú",
-      "closeMenu": "Cerrar menú",
       "signOut": "Cerrar sesión",
       "signOutAriaLabel": "Cerrar sesión"
     },
-    "Sidebar": {
-      "ariaLabel": "Admin navigation",
+    "BottomNav": {
+      "ariaLabel": "Navegación admin",
       "items": {
         "dashboard": "Dashboard",
         "orders": "Pedidos",
         "moderation": "Moderación",
-        "stores": "Validación de tiendas",
+        "stores": "Tiendas",
         "users": "Usuarios"
       }
     }

@@ -33,7 +33,7 @@ describe("ClientShell", () => {
     expect(screen.getByText(/ambulante/i)).toBeInTheDocument();
   });
 
-  it("passes activePath down to ClientBottomNav", () => {
+  it("passes activePath down to BottomNav", () => {
     renderWithProviders(
       <ClientShell activePath="/orders">
         <span />

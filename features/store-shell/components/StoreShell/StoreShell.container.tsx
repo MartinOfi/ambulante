@@ -53,7 +53,7 @@ export function StoreShellContainer({ children }: StoreShellContainerProps) {
 
   return (
     <StoreShell
-      currentPath={pathname}
+      activePath={pathname}
       isAvailable={isAvailable}
       locationStatus={locationStatus}
       onToggleAvailability={toggle}

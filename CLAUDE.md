@@ -396,4 +396,4 @@ Dos fuentes de verdad para todo lo visual:
 6. **Probar en 360×640 (Android chico) y 390×844 (iPhone moderno) antes de claim de "listo"**. Si no se probó en mobile, no está hecho.
 7. **Desktop es un upgrade visual**, no la experiencia base. Sidebars, multi-columna y grids amplios viven detrás de `md:`+.
 
-**Excepciones:** páginas de admin (`app/(admin)/...`) son desktop-first por contexto de uso (herramienta interna). Eso queda explícito en el design doc por excepción, no por default.
+**Excepciones:** el **contenido interno** de las páginas de admin (`app/(admin)/...`) puede ser desktop-first por contexto de uso (tablas anchas, dashboards densos, formularios largos). El **chrome** del admin (header + bottom nav) sigue las mismas reglas mobile-first que cliente/tienda: usa `<BottomNav>` con `ADMIN_NAV_ITEMS`. La excepción aplica solo al área `<main>` de las pantallas admin.

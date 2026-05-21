@@ -1,14 +1,13 @@
 import { screen } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import { renderWithProviders } from "@/shared/test-utils";
-import { AdminShellContainer } from "./AdminShell.container";
 import type { User } from "@/shared/types/user";
 
-vi.mock("@/shared/stores/ui", () => ({
-  useUIStore: vi.fn(
-    (selector: (s: { isSidebarOpen: boolean; toggleSidebar: () => void }) => unknown) =>
-      selector({ isSidebarOpen: true, toggleSidebar: vi.fn() }),
-  ),
+import { AdminShellContainer } from "./AdminShell.container";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/admin/dashboard",
 }));
 
 vi.mock("@/shared/hooks/useSession");
@@ -40,7 +39,6 @@ describe("AdminShellContainer", () => {
     renderWithProviders(<AdminShellContainer>content</AdminShellContainer>);
 
     expect(screen.queryByText("content")).not.toBeInTheDocument();
-    // spinner is present (animate-spin element)
     expect(document.querySelector(".animate-spin")).toBeInTheDocument();
   });
 

@@ -1,8 +1,10 @@
 import { screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
 import { renderWithProviders } from "@/shared/test-utils";
-import { AdminShell } from "./AdminShell";
 import type { User } from "@/shared/types/user";
+
+import { AdminShell } from "./AdminShell";
 
 const ADMIN_USER: User = {
   id: "user-1",
@@ -12,8 +14,7 @@ const ADMIN_USER: User = {
 };
 
 const baseProps = {
-  isSidebarOpen: true,
-  onToggleSidebar: vi.fn(),
+  activePath: "/admin/dashboard",
   user: ADMIN_USER,
   onSignOut: vi.fn(),
   children: <main data-testid="page-content">content</main>,
@@ -46,22 +47,21 @@ describe("AdminShell", () => {
     expect(baseProps.onSignOut).toHaveBeenCalledOnce();
   });
 
-  it("shows sidebar nav links when sidebar is open", () => {
-    renderWithProviders(<AdminShell {...baseProps} isSidebarOpen={true} />);
-    expect(screen.getByRole("navigation", { name: /admin/i })).toBeVisible();
-  });
-
-  it("calls onToggleSidebar when toggle button is clicked", () => {
+  it("renders the admin bottom nav landmark", () => {
     renderWithProviders(<AdminShell {...baseProps} />);
-    fireEvent.click(screen.getByRole("button", { name: /menú/i }));
-    expect(baseProps.onToggleSidebar).toHaveBeenCalledOnce();
+    expect(screen.getByRole("navigation", { name: /navegación admin/i })).toBeInTheDocument();
   });
 
-  it("renders the Dashboard nav link", () => {
+  it("renders the Dashboard nav link with the correct href", () => {
     renderWithProviders(<AdminShell {...baseProps} />);
     expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
       "href",
       "/admin/dashboard",
     );
+  });
+
+  it("marks the active item with aria-current=page", () => {
+    renderWithProviders(<AdminShell {...baseProps} activePath="/admin/orders" />);
+    expect(screen.getByRole("link", { name: /pedidos/i })).toHaveAttribute("aria-current", "page");
   });
 });

@@ -6,7 +6,7 @@ import { renderWithProviders } from "@/shared/test-utils";
 import { StoreShell } from "./StoreShell";
 
 const makeProps = () => ({
-  currentPath: "/store/dashboard",
+  activePath: "/store/dashboard",
   isAvailable: false,
   locationStatus: "idle" as const,
   onToggleAvailability: vi.fn(),

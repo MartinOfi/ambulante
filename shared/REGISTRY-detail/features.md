@@ -92,17 +92,16 @@
 
 | Nombre | Ruta | Tipo | Descripción |
 |---|---|---|---|
-| `StoreShell` | `features/store-shell/components/StoreShell/StoreShell.tsx` | componente | Shell de layout del rol Tienda (dumb, Server Component compatible) |
-| `StoreShellContainer` | `features/store-shell/components/StoreShell/StoreShell.container.tsx` | componente | Smart wrapper: conecta `useUIStore` + `useAvailability` |
-| `StoreNav` | `features/store-shell/components/StoreNav/StoreNav.tsx` | componente | Nav con 4 items: Dashboard, Pedidos, Catálogo, Perfil |
+| `StoreShell` | `features/store-shell/components/StoreShell/StoreShell.tsx` | componente | Shell de layout del rol Tienda (dumb). Renderiza `<BottomNav>` con `STORE_NAV_ITEMS` |
+| `StoreShellContainer` | `features/store-shell/components/StoreShell/StoreShell.container.tsx` | componente | Smart wrapper: conecta `usePathname` + `useCurrentStoreQuery` + `useAvailability` + `useLocationPublishing` |
 | `AvailabilityToggle` | `features/store-shell/components/AvailabilityToggle/AvailabilityToggle.tsx` | componente | Switch accesible de disponibilidad |
 | `useAvailability` | `features/store-shell/hooks/useAvailability.ts` | hook | Disponibilidad de la tienda: `{ isAvailable, isPending, toggle, setAvailable }`. Sincroniza estado Zustand con `status` del servidor vía `useCurrentStoreQuery`; toggle optimista con rollback |
 | `useLocationPublishing` | `features/store-shell/hooks/useLocationPublishing.ts` | hook | Publica la ubicación de la tienda al store; usa `useGeolocation` + `storesService.updateLocation` |
 
 #### Detalle de componentes
-- `StoreShell` — Props: `children`, `isAvailable: boolean`, `onToggleAvailability`, `isSidebarOpen: boolean`, `onToggleSidebar`. Layout responsive: bottom bar mobile / sidebar izquierdo desktop (un único DOM tree).
-- `StoreNav` — Props: `currentPath?: string` (resalta item activo).
+- `StoreShell` — Props: `children`, `activePath: string`, `isAvailable: boolean`, `locationStatus`, `onToggleAvailability`. Mobile-first: `<AvailabilityToggle>` sticky top + `<BottomNav>` fixed bottom.
 - `AvailabilityToggle` — Props: `isAvailable: boolean`, `onToggle`. `role="switch"`, `aria-checked`.
+- **Nav:** el bottom nav del rol Tienda lo renderiza `<BottomNav>` (`shared/components/BottomNav`) con items de `STORE_NAV_ITEMS` (`shared/constants/navigation.ts`). i18n bajo namespace `StoreShell.BottomNav`.
 - **Usado en:** `app/(store)/layout.tsx`
 
 ---
@@ -125,7 +124,7 @@
 - **Constantes:** `REPORT_STATUS` (PENDING/RESOLVED/DISMISSED), `REPORT_REASON` (INAPPROPRIATE/SPAM/MISLEADING/OTHER) en `features/content-moderation/constants.ts`
 - **Schema Zod:** `reportSchema` → `Report` type en `features/content-moderation/schemas/content-moderation.schemas.ts`
 - **Ruta app:** `app/(admin)/admin/moderation/page.tsx` → `ROUTES.admin.moderation`
-- **Nav:** `AdminSidebar` incluye ítem "Moderación" con icono `ShieldAlert`
+- **Nav:** `ADMIN_NAV_ITEMS` (`shared/constants/navigation.ts`) incluye ítem "Moderación" con icono `ShieldAlert`, renderizado por `<BottomNav>` desde `AdminShell`.
 
 ---
 
@@ -243,7 +242,7 @@
   - `StoreDetailPanel.container.tsx` (smart, `"use client"`) — encuentra tienda en la cola por `storeId`; renderiza `data-testid="store-not-found"` si no existe; gestiona `isRejectDialogOpen` con `useState`; llama mutaciones con `onSuccess: onActionComplete`.
   - `RejectStoreDialog.tsx` (dumb, `"use client"`) — `react-hook-form` + `zodResolver(rejectStoreSchema)`; devuelve `null` cuando `open=false`; `<div role="dialog" aria-modal="true">`; textarea con `id="rejection-reason"`.
 - **Service:** `storeValidationService` en `features/store-validation/services/store-validation.service.mock.ts`; interfaz `StoreValidationService` con 5 métodos (`getPendingStores`, `getStoreById`, `approveStore`, `rejectStore`, `getValidationDoc`); 3 tiendas seed con `documents` por doc type; latencia simulada 300ms.
-- **Sidebar:** `features/admin-shell/components/AdminSidebar/AdminSidebar.tsx` incluye nav item "Validación de tiendas" → `ROUTES.admin.stores`.
+- **Nav:** `ADMIN_NAV_ITEMS` (`shared/constants/navigation.ts`) incluye nav item "Tiendas" → `ROUTES.admin.stores`, renderizado por `<BottomNav>` desde `AdminShell`.
 - **Documentos de validación (B5.4):** El `StoreDetailPanel` acepta un `validationDocsSlot?: ReactNode` — el container inyecta 3 `ValidationDocViewerContainer` (uno por `VALIDATION_DOC_TYPES`). El hook `useValidationDoc` encadena la metadata del service mock con `storageService.getSignedUrl` (bucket `validation-docs`, expiresIn 1h, staleTime 55min). El dumb viewer ramifica entre PDF (`<iframe>`) e imagen (`<Image unoptimized fill>`) según `mimeType`.
 - **Tests:** 60 tests en 12 archivos (service 13, hooks 11, components 36).
 

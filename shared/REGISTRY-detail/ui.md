@@ -139,6 +139,19 @@ Todas viven en `shared/components/ui/`. Se añaden con `pnpm dlx shadcn@latest a
 - **Usado en:** `features/map/components/StoreCard.tsx`, `features/map/components/StoreDetailSheet/{StoreDetailSheet,ProductRow}.tsx`, `features/cart/components/CartDrawer/CartDrawer.tsx`, `features/orders/components/OrderTracking/OrderTracking.tsx`.
 - **Nota a11y:** el placeholder expone `role="img"` + `aria-label={alt}` para screen readers.
 
+### BottomNav — `shared/components/BottomNav/`
+
+- **Archivos:** `BottomNav.tsx` (dumb, `"use client"`), `BottomNav.types.ts`, `BottomNav.module.css`, `BottomNav.test.tsx`, `index.ts`
+- **Descripción:** Bottom navigation horizontal unificado para los 3 roles (cliente, tienda, admin). Mobile-first: fijo en el bottom con `pb-safe`, `max-w-2xl` para no estirarse en desktop. Cada item es un `<Link>` de `next/link` con icono Lucide + label. El item activo muestra (1) color brand, (2) `font-semibold` en el label, (3) un subrayado animado del ancho exacto del texto (medido via `useLayoutEffect` + `offsetWidth`, transition 240ms), y (4) `animate-icon-bounce` (keyframe registrado en `tokens.ts → MOTION`). Respeta `prefers-reduced-motion` via la regla global de `globals.css`.
+- **API:** `<BottomNav items activePath ariaLabel />`
+  - `items: ReadonlyArray<NavItem>` — 2..5 items recomendado. `NavItem = { key, label, href, icon: LucideIcon }`.
+  - `activePath: string` — el match es `pathname === item.href || pathname.startsWith(item.href + "/")` (cubre sub-rutas).
+  - `ariaLabel: string` — texto del landmark `<nav>` (cada rol lo pasa traducido por `next-intl`).
+- **Tipos exportados:** `BottomNavProps`, `NavItem`
+- **Configs por rol:** `CLIENT_NAV_ITEMS`, `STORE_NAV_ITEMS`, `ADMIN_NAV_ITEMS` en `shared/constants/navigation.ts`. Cada Shell mapea `key → label` con su namespace `<Role>Shell.BottomNav.items.<key>`.
+- **Usado en:** `features/client-shell/components/ClientShell/ClientShell.tsx`, `features/store-shell/components/StoreShell/StoreShell.tsx`, `features/admin-shell/components/AdminShell/AdminShell.tsx`.
+- **Nota mobile-first:** el accent activo viene siempre de `hsl(var(--brand-primary))`. Sin variantes por rol (decisión de design system).
+
 ### OrderStatusTimeline — `shared/components/OrderStatusTimeline/`
 
 - **Archivos:** `OrderStatusTimeline.tsx`, `OrderStatusTimeline.types.ts`, `OrderStatusTimeline.test.tsx`, `index.ts`

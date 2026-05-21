@@ -42,6 +42,7 @@
 | STORAGE_BUCKETS / StorageBucket / STORAGE_SIZE_LIMITS / STORAGE_ALLOWED_MIME_TYPES / MOCK_STORAGE_BASE_URL | constant | `shared/constants/storage.ts` | domain.md §8 |
 | storage_buckets migration (products / store-logos / validation-docs) + RLS policies | sql-migration | `supabase/migrations/20260428000006_storage_buckets.sql` | domain.md §17 |
 | Badge | ui-component | `shared/components/ui/badge.tsx` | ui.md §1 |
+| BottomNav / NavItem / BottomNavProps | ui-component | `shared/components/BottomNav/` | ui.md §2 |
 | Button | ui-component | `shared/components/ui/button.tsx` | ui.md §1 |
 | Dialog / DialogContent / DialogHeader / DialogFooter / DialogTitle / DialogDescription / DialogClose | ui-component | `shared/components/ui/dialog.tsx` | ui.md §1 |
 | Card | ui-component | `shared/components/ui/card.tsx` | ui.md §1 |
@@ -138,6 +139,7 @@
 | rls_orders (pgTAP) | pgtap-test | `supabase/tests/rls_orders.sql` | testing.md §15 |
 | rls_audit_log (pgTAP) | pgtap-test | `supabase/tests/rls_audit_log.sql` | testing.md §15 |
 | ROUTES / Route / buildHref | constant | `shared/constants/routes.ts` | domain.md §8 |
+| CLIENT_NAV_ITEMS / STORE_NAV_ITEMS / ADMIN_NAV_ITEMS / RoleNavItem | constant | `shared/constants/navigation.ts` | ui.md §2 |
 | Row | ui-component | `shared/components/layout/` | ui.md §2 |
 | Screen | ui-component | `shared/components/layout/` | ui.md §2 |
 | SectionHeader | ui-component | `shared/components/typography/SectionHeader.tsx` | ui.md §2 |
@@ -164,7 +166,7 @@
 | StoreDashboard / StoreDashboardContainer | feature-component | `features/store-dashboard/components/StoreDashboard/` | features.md §13 |
 | NotificationOptIn / NotificationOptInContainer | feature-component | `features/store-dashboard/components/NotificationOptIn/` | features.md §13 |
 | StoreProfilePage / StoreProfileForm | feature-component | `features/store-profile/components/` | features.md §13 |
-| StoreShell / StoreShellContainer / StoreNav / AvailabilityToggle | feature-component | `features/store-shell/components/` | features.md §13 |
+| StoreShell / StoreShellContainer / AvailabilityToggle | feature-component | `features/store-shell/components/` | features.md §13 |
 | StoreValidationQueue / StoreValidationQueueContainer | feature-component | `features/store-validation/components/StoreValidationQueue/` | features.md §13 |
 | RejectStoreDialog | feature-component | `features/store-validation/components/RejectStoreDialog/` | features.md §13 |
 | rejectStoreSchema / RejectStoreFormValues | schema | `features/store-validation/schemas/store-validation.schemas.ts` | features.md §13 |
