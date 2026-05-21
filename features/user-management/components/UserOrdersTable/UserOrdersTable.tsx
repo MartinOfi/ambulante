@@ -47,46 +47,42 @@ function formatTotalArs(
 export function UserOrdersTable({ orders }: UserOrdersTableProps) {
   if (orders.length === 0) {
     return (
-      <div className="rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--surface-elevated))] p-8 text-center">
-        <p className="text-sm text-[hsl(var(--muted))]">
-          Este usuario no tiene pedidos registrados.
-        </p>
+      <div className="rounded-lg border border-border bg-surface-elevated p-8 text-center">
+        <p className="text-sm text-muted-foreground">Este usuario no tiene pedidos registrados.</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-[hsl(var(--border))]">
+    <div className="overflow-x-auto rounded-lg border border-border">
       <table aria-label="Pedidos del usuario" className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[hsl(var(--border))] bg-[hsl(var(--surface))]">
-            <th scope="col" className="px-4 py-3 text-left font-medium text-[hsl(var(--muted))]">
+          <tr className="border-b border-border bg-surface">
+            <th scope="col" className="px-4 py-3 text-left font-medium text-muted-foreground">
               Pedido
             </th>
-            <th scope="col" className="px-4 py-3 text-left font-medium text-[hsl(var(--muted))]">
+            <th scope="col" className="px-4 py-3 text-left font-medium text-muted-foreground">
               Estado
             </th>
-            <th scope="col" className="px-4 py-3 text-right font-medium text-[hsl(var(--muted))]">
+            <th scope="col" className="px-4 py-3 text-right font-medium text-muted-foreground">
               Total
             </th>
-            <th scope="col" className="px-4 py-3 text-right font-medium text-[hsl(var(--muted))]">
+            <th scope="col" className="px-4 py-3 text-right font-medium text-muted-foreground">
               Fecha
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[hsl(var(--border))] bg-[hsl(var(--surface-elevated))]">
+        <tbody className="divide-y divide-border bg-surface-elevated">
           {orders.map((order) => (
             <tr key={order.id}>
-              <td className="px-4 py-3 font-mono text-xs text-[hsl(var(--foreground))]">
-                {order.id}
-              </td>
+              <td className="px-4 py-3 font-mono text-xs text-foreground">{order.id}</td>
               <td className="px-4 py-3">
                 <Badge variant={statusVariant(order.status)}>{STATUS_LABELS[order.status]}</Badge>
               </td>
-              <td className="px-4 py-3 text-right text-[hsl(var(--foreground))]">
+              <td className="px-4 py-3 text-right text-foreground">
                 {formatTotalArs(order.items)}
               </td>
-              <td className="px-4 py-3 text-right text-[hsl(var(--muted))]">
+              <td className="px-4 py-3 text-right text-muted-foreground">
                 {new Date(order.createdAt).toLocaleString("es-AR", DATE_FORMAT_OPTIONS)}
               </td>
             </tr>

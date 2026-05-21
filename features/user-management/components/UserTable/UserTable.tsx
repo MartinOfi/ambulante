@@ -26,28 +26,28 @@ export function UserTable({
   onView,
 }: UserTableProps) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-[hsl(var(--border))]">
+    <div className="overflow-x-auto rounded-lg border border-border">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[hsl(var(--border))] bg-[hsl(var(--surface))]">
-            <th scope="col" className="px-4 py-3 text-left font-medium text-[hsl(var(--muted))]">
+          <tr className="border-b border-border bg-surface">
+            <th scope="col" className="px-4 py-3 text-left font-medium text-muted-foreground">
               Usuario
             </th>
-            <th scope="col" className="px-4 py-3 text-left font-medium text-[hsl(var(--muted))]">
+            <th scope="col" className="px-4 py-3 text-left font-medium text-muted-foreground">
               Rol
             </th>
-            <th scope="col" className="px-4 py-3 text-left font-medium text-[hsl(var(--muted))]">
+            <th scope="col" className="px-4 py-3 text-left font-medium text-muted-foreground">
               Estado
             </th>
-            <th scope="col" className="px-4 py-3 text-right font-medium text-[hsl(var(--muted))]">
+            <th scope="col" className="px-4 py-3 text-right font-medium text-muted-foreground">
               Acciones
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[hsl(var(--border))] bg-[hsl(var(--surface-elevated))]">
+        <tbody className="divide-y divide-border bg-surface-elevated">
           {users.length === 0 ? (
             <tr>
-              <td colSpan={4} className="px-4 py-12 text-center text-[hsl(var(--muted))]">
+              <td colSpan={4} className="px-4 py-12 text-center text-muted-foreground">
                 No hay usuarios para mostrar.
               </td>
             </tr>
@@ -63,16 +63,16 @@ export function UserTable({
                   key={user.id}
                   onClick={() => onView(user.id)}
                   className={cn(
-                    "cursor-pointer transition-colors duration-150 hover:bg-[hsl(var(--surface))]",
+                    "cursor-pointer transition-colors duration-150 hover:bg-surface",
                     isSuspended && "opacity-60",
                   )}
                 >
                   <td className="px-4 py-3">
                     <div>
-                      <p className="font-medium text-[hsl(var(--foreground))]">
+                      <p className="font-medium text-foreground">
                         {user.displayName ?? "Sin nombre"}
                       </p>
-                      <p className="text-xs text-[hsl(var(--muted))]">{user.email}</p>
+                      <p className="text-xs text-muted-foreground">{user.email}</p>
                     </div>
                   </td>
                   <td className="px-4 py-3">
@@ -82,10 +82,7 @@ export function UserTable({
                     {isSuspended ? (
                       <Badge variant="destructive">Suspendido</Badge>
                     ) : (
-                      <Badge
-                        variant="outline"
-                        className="border-[hsl(var(--success))] text-[hsl(var(--success))]"
-                      >
+                      <Badge variant="outline" className="border-success text-success">
                         Activo
                       </Badge>
                     )}

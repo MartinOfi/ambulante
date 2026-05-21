@@ -7,10 +7,10 @@ import { cn } from "@/shared/utils/cn";
 import type { TransitionTimelineProps } from "./TransitionTimeline.types";
 
 const TERMINAL_STATUS_CLASSES: Record<string, string> = {
-  FINALIZADO: "border-[hsl(var(--success))] bg-[hsl(var(--success)/0.08)]",
-  RECHAZADO: "border-[hsl(var(--destructive))] bg-[hsl(var(--destructive)/0.08)]",
-  CANCELADO: "border-[hsl(var(--destructive))] bg-[hsl(var(--destructive)/0.08)]",
-  EXPIRADO: "border-[hsl(var(--muted))] bg-[hsl(var(--muted)/0.08)]",
+  FINALIZADO: "border-success bg-success/10",
+  RECHAZADO: "border-destructive bg-destructive/10",
+  CANCELADO: "border-destructive bg-destructive/10",
+  EXPIRADO: "border-muted bg-muted/10",
 };
 
 const TIMESTAMP_FORMAT = new Intl.DateTimeFormat("es-AR", {
@@ -45,19 +45,17 @@ function TimelineEntry({ entry }: { readonly entry: AuditLogEntry }) {
     <li
       className={cn(
         "flex flex-col gap-1 rounded-lg border px-4 py-3 text-sm",
-        "border-[hsl(var(--border))] bg-[hsl(var(--surface-elevated))]",
+        "border-border bg-surface-elevated",
         terminalClass,
       )}
     >
       <div className="flex items-center justify-between gap-4">
-        <span className="font-semibold text-[hsl(var(--foreground))]">{statusLabel}</span>
-        <span className="text-xs text-[hsl(var(--muted))]">
-          {formatTimestamp(entry.occurredAt)}
-        </span>
+        <span className="font-semibold text-foreground">{statusLabel}</span>
+        <span className="text-xs text-muted-foreground">{formatTimestamp(entry.occurredAt)}</span>
       </div>
-      <div className="flex items-center gap-2 text-xs text-[hsl(var(--muted))]">
+      <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span>Actor:</span>
-        <span className="font-medium text-[hsl(var(--foreground))]">{actorLabel}</span>
+        <span className="font-medium text-foreground">{actorLabel}</span>
         <span className="ml-auto opacity-60">{entry.eventType}</span>
       </div>
     </li>
@@ -66,7 +64,7 @@ function TimelineEntry({ entry }: { readonly entry: AuditLogEntry }) {
 
 export function TransitionTimeline({ entries }: TransitionTimelineProps) {
   if (entries.length === 0) {
-    return <p className="text-sm text-[hsl(var(--muted))]">Sin transiciones registradas.</p>;
+    return <p className="text-sm text-muted-foreground">Sin transiciones registradas.</p>;
   }
 
   const sortedEntries = sortEntriesAscending(entries);
