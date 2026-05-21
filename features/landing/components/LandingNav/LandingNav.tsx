@@ -8,7 +8,7 @@ import { MobileNav } from "./MobileNav";
 
 export function LandingNav() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-surface/85 px-4 backdrop-blur-md md:px-6">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-surface/85 px-4 pt-safe backdrop-blur-md md:px-6">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <MobileNav />
