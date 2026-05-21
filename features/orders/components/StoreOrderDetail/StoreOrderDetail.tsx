@@ -19,14 +19,14 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
 };
 
 const STATUS_COLORS: Record<OrderStatus, string> = {
-  [ORDER_STATUS.ENVIADO]: "bg-blue-100 text-blue-800",
-  [ORDER_STATUS.RECIBIDO]: "bg-yellow-100 text-yellow-800",
-  [ORDER_STATUS.ACEPTADO]: "bg-green-100 text-green-800",
-  [ORDER_STATUS.RECHAZADO]: "bg-red-100 text-red-800",
-  [ORDER_STATUS.EN_CAMINO]: "bg-purple-100 text-purple-800",
-  [ORDER_STATUS.FINALIZADO]: "bg-zinc-100 text-zinc-700",
-  [ORDER_STATUS.CANCELADO]: "bg-red-50 text-red-600",
-  [ORDER_STATUS.EXPIRADO]: "bg-zinc-50 text-zinc-500",
+  [ORDER_STATUS.ENVIADO]: "bg-info/15 text-info",
+  [ORDER_STATUS.RECIBIDO]: "bg-warning/15 text-warning",
+  [ORDER_STATUS.ACEPTADO]: "bg-success/15 text-success",
+  [ORDER_STATUS.RECHAZADO]: "bg-destructive/15 text-destructive",
+  [ORDER_STATUS.EN_CAMINO]: "bg-transit/15 text-transit",
+  [ORDER_STATUS.FINALIZADO]: "bg-muted/15 text-muted-foreground",
+  [ORDER_STATUS.CANCELADO]: "bg-destructive/10 text-destructive",
+  [ORDER_STATUS.EXPIRADO]: "bg-muted/10 text-muted-foreground",
 };
 
 function formatOrderId(id: string): string {

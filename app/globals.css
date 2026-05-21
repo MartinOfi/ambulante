@@ -23,6 +23,9 @@
 
     /* Semantic */
     --success: 142 71% 30%; /* darkened for WCAG AA on warm cream surface */
+    --warning: 35 90% 35%; /* ámbar oscuro — WCAG AA on warm cream, badge text + brand-adjacent fill */
+    --info: 221 83% 45%; /* azul info — distinto del brand-accent (que es solo location pin) */
+    --transit: 270 70% 45%; /* púrpura para estados "en tránsito" del pedido */
     --border: 24 75% 94%; /* #FCEAE1 */
     --destructive: 0 72% 50%; /* #C51D1D — darkened for WCAG AA on warm cream */
 
@@ -48,6 +51,10 @@
     --ink: 222 60% 3%; /* near-black */
     /* destructive needs a lighter value in dark mode to pass WCAG AA on dark surfaces */
     --destructive: 0 72% 63%;
+    /* Same lightening pattern for new semantic tokens on dark surface */
+    --warning: 35 90% 55%;
+    --info: 221 83% 60%;
+    --transit: 270 70% 65%;
   }
 
   html,

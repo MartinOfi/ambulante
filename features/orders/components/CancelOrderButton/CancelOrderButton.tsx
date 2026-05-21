@@ -14,15 +14,10 @@ export function CancelOrderButton({
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium text-foreground">¿Cancelar tu pedido?</p>
         <div className="flex gap-2">
-          <Button
-            variant="destructive"
-            size="default"
-            disabled={isLoading}
-            onClick={onConfirmCancel}
-          >
+          <Button variant="destructive" size="lg" disabled={isLoading} onClick={onConfirmCancel}>
             {isLoading ? "Cancelando…" : "Sí, cancelar"}
           </Button>
-          <Button variant="outline" size="default" disabled={isLoading} onClick={onDismissConfirm}>
+          <Button variant="outline" size="lg" disabled={isLoading} onClick={onDismissConfirm}>
             No, volver
           </Button>
         </div>
@@ -32,7 +27,7 @@ export function CancelOrderButton({
 
   return (
     <div className="flex flex-col gap-1">
-      <Button variant="outline" size="default" onClick={onCancelClick}>
+      <Button variant="outline" size="lg" onClick={onCancelClick}>
         Cancelar pedido
       </Button>
       {errorMessage !== undefined && <p className="text-xs text-destructive">{errorMessage}</p>}

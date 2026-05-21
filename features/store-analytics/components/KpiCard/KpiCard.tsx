@@ -3,10 +3,10 @@ import { KPI_STATUS } from "./KpiCard.types";
 import type { KpiCardProps, KpiStatus } from "./KpiCard.types";
 
 const STATUS_CLASSES: Record<KpiStatus, string> = {
-  [KPI_STATUS.SUCCESS]: "bg-green-100 text-green-800",
-  [KPI_STATUS.WARNING]: "bg-yellow-100 text-yellow-800",
-  [KPI_STATUS.DANGER]: "bg-red-100 text-red-800",
-  [KPI_STATUS.NEUTRAL]: "bg-zinc-100 text-zinc-600",
+  [KPI_STATUS.SUCCESS]: "bg-success/15 text-success",
+  [KPI_STATUS.WARNING]: "bg-warning/15 text-warning",
+  [KPI_STATUS.DANGER]: "bg-destructive/15 text-destructive",
+  [KPI_STATUS.NEUTRAL]: "bg-muted/15 text-muted-foreground",
 };
 
 const STATUS_LABELS: Record<KpiStatus, string> = {
