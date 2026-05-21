@@ -59,7 +59,7 @@ export function Faq() {
                   +
                 </span>
               </summary>
-              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{a}</p>
+              <p className="mt-4 text-base leading-relaxed text-muted">{a}</p>
             </details>
           ))}
         </div>

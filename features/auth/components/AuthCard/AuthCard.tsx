@@ -17,14 +17,12 @@ export function AuthCard({ title, children }: AuthCardProps) {
             <p className="font-display text-display-auth font-bold tracking-tight text-brand leading-none">
               Ambulante
             </p>
-            <p className="text-xs-tight font-medium tracking-tag uppercase text-zinc-600 dark:text-zinc-400 pt-2">
+            <p className="text-xs-tight font-medium tracking-tag uppercase text-muted pt-2">
               Tu mercado en movimiento
             </p>
           </div>
 
-          <h1 className="mb-6 text-center text-lg font-semibold text-zinc-700 dark:text-zinc-200">
-            {title}
-          </h1>
+          <h1 className="mb-6 text-center text-lg font-semibold text-foreground">{title}</h1>
 
           {children}
         </div>

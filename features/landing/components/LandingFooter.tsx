@@ -56,7 +56,7 @@ export function LandingFooter() {
               Ambulante
             </Link>
 
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
               Coordinación de encuentros físicos en tiempo real. Conectamos clientes con tiendas
               ambulantes sin procesar pagos ni intermediar la venta. La calle sigue siendo la calle.
             </p>
@@ -74,7 +74,7 @@ export function LandingFooter() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-muted transition-colors hover:text-foreground"
+                        className="inline-flex min-h-[44px] items-center text-muted transition-colors hover:text-foreground"
                       >
                         {link.label}
                       </Link>
@@ -94,7 +94,7 @@ export function LandingFooter() {
                     {href ? (
                       <a
                         href={href}
-                        className="flex items-start gap-2 text-muted transition-colors hover:text-foreground"
+                        className="flex min-h-[44px] items-center gap-2 text-muted transition-colors hover:text-foreground"
                       >
                         <Icon size={16} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
                         <span>{label}</span>

@@ -74,7 +74,7 @@ export function ForVendors() {
                 <h3 className="font-display text-lg font-semibold uppercase tracking-tight text-foreground">
                   {title}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{body}</p>
+                <p className="mt-1 text-base leading-relaxed text-muted">{body}</p>
               </div>
             </li>
           ))}
